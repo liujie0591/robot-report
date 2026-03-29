@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI情感陪伴机器人竞品分析报告 2026</title>
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #0f3460;
+    --highlight: #e94560;
+    --teal: #16213e;
+    --gold: #f5a623;
+    --green: #27ae60;
+    --blue: #2980b9;
+    --purple: #8e44ad;
+    --red: #e74c3c;
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+    --border: #ecf0f1;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 50px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(233,69,96,0.15) 0%, transparent 70%);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(233,69,96,0.3);
+    border: 1px solid rgba(233,69,96,0.6);
+    color: #ff8aa0;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .header h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  .header h1 span { color: #e94560; }
+  .header-sub { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 24px; }
+  .header-meta { display: flex; gap: 30px; flex-wrap: wrap; }
+  .meta-item { font-size: 13px; color: rgba(255,255,255,0.55); }
+  .meta-item strong { color: rgba(255,255,255,0.9); margin-right: 4px; }
+
+  /* Navigation */
+  .nav-bar {
+    background: white;
+    border-bottom: 2px solid var(--border);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .nav-bar ul { display: flex; list-style: none; gap: 0; overflow-x: auto; }
+  .nav-bar li a {
+    display: block;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-bar li a:hover { color: var(--highlight); border-bottom-color: var(--highlight); }
+
+  /* Main layout */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 30px 60px; }
+
+  /* Section */
+  .section { margin-top: 50px; }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--highlight), transparent);
+    margin-left: 12px;
+  }
+  .section-desc { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+
+  /* Market overview cards */
+  .market-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 30px; }
+  .market-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-top: 4px solid;
+    text-align: center;
+  }
+  .market-card.blue { border-top-color: #2980b9; }
+  .market-card.green { border-top-color: #27ae60; }
+  .market-card.red { border-top-color: #e94560; }
+  .market-card.gold { border-top-color: #f5a623; }
+  .market-num { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+  .market-card.blue .market-num { color: #2980b9; }
+  .market-card.green .market-num { color: #27ae60; }
+  .market-card.red .market-num { color: #e94560; }
+  .market-card.gold .market-num { color: #f5a623; }
+  .market-label { font-size: 12px; color: var(--muted); }
+  .market-sub { font-size: 11px; color: #aaa; margin-top: 4px; }
+
+  /* Competitor cards */
+  .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .product-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    border-left: 5px solid;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.1); }
+  .product-card.tier1 { border-left-color: #e94560; }
+  .product-card.tier2 { border-left-color: #f5a623; }
+  .product-card.tier3 { border-left-color: #27ae60; }
+  .product-card.tier4 { border-left-color: #8e44ad; }
+
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .card-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    margin-right: 10px;
+  }
+  .tier1 .card-num { background: #e94560; }
+  .tier2 .card-num { background: #f5a623; }
+  .tier3 .card-num { background: #27ae60; }
+  .tier4 .card-num { background: #8e44ad; }
+
+  .card-title-area { flex: 1; }
+  .card-name { font-size: 17px; font-weight: 700; color: var(--primary); }
+  .card-company { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .card-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .badge-cn { background: #fff0f0; color: #e94560; }
+  .badge-jp { background: #fff8e0; color: #f5a623; }
+  .badge-us { background: #e8f5e9; color: #27ae60; }
+  .badge-global { background: #e8eaf6; color: #5c6bc0; }
+  .badge-price { background: #f3e5f5; color: #8e44ad; }
+  .badge-news { background: #e3f2fd; color: #1976d2; }
+
+  .card-price-tier {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .card-section { margin-top: 12px; }
+  .card-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+  }
+  .card-desc { font-size: 13px; color: #444; line-height: 1.6; }
+
+  .news-box {
+    background: #f0f7ff;
+    border: 1px solid #c5e3ff;
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-top: 10px;
+  }
+  .news-box-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #1976d2;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .news-box-label::before { content: '🔔'; font-size: 11px; }
+  .news-box-content { font-size: 12px; color: #1a5276; line-height: 1.5; }
+
+  .highlight-box {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-top: 10px;
+  }
+  .highlight-box-content { font-size: 12px; color: #7d6608; line-height: 1.5; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #f0f0f0;
+    color: #666;
+  }
+
+  /* Strategy section */
+  .strategy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .strategy-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .strategy-icon { font-size: 28px; margin-bottom: 10px; }
+  .strategy-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+  .strategy-content { font-size: 13px; color: #555; line-height: 1.7; }
+
+  /* Comparison table */
+  .table-wrap { overflow-x: auto; margin-top: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--accent);
+    color: white;
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:hover td { background: #f8f9fa; }
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bar {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #e94560, #f5a623);
+  }
+  .score-text { font-size: 12px; font-weight: 700; color: var(--accent); min-width: 24px; }
+
+  /* Opportunity matrix */
+  .matrix-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .matrix-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .matrix-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .matrix-icon { font-size: 22px; }
+  .matrix-title { font-size: 15px; font-weight: 700; }
+  .matrix-items { list-style: none; }
+  .matrix-items li {
+    font-size: 13px;
+    color: #444;
+    padding: 5px 0;
+    border-bottom: 1px dashed #eee;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .matrix-items li:last-child { border-bottom: none; }
+  .matrix-items li::before { content: '▶'; font-size: 9px; color: var(--highlight); margin-top: 4px; flex-shrink: 0; }
+
+  /* Insights */
+  .insight-card {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    color: white;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .insight-title { font-size: 16px; font-weight: 700; color: #e94560; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .insight-content { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.8; }
+  .insight-list { list-style: none; }
+  .insight-list li {
+    padding: 6px 0;
+    padding-left: 18px;
+    position: relative;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+  }
+  .insight-list li::before { content: '◆'; position: absolute; left: 0; color: var(--gold); font-size: 9px; top: 10px; }
+
+  /* Footer */
+  .footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    margin-top: 60px;
+  }
+  .footer strong { color: rgba(255,255,255,0.8); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .header { padding: 30px 20px; }
+    .header h1 { font-size: 22px; }
+    .container { padding: 0 16px 40px; }
+    .market-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: 1fr; }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .matrix-grid { grid-template-columns: 1fr; }
+  }
+
+  .tier-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    font-size: 12px;
+  }
+  .tier-item { display: flex; align-items: center; gap: 6px; }
+  .tier-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .tier-dot.t1 { background: #e94560; }
+  .tier-dot.t2 { background: #f5a623; }
+  .tier-dot.t3 { background: #27ae60; }
+  .tier-dot.t4 { background: #8e44ad; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+
+  .tag-row .tag.hot { background: #fff0f0; color: #e94560; }
+  .tag-row .tag.funded { background: #e8f5e9; color: #27ae60; }
+  .tag-row .tag.niche { background: #f3e5f5; color: #8e44ad; }
+
+  .alert-box {
+    background: linear-gradient(90deg, #fff0f3, #fff8f0);
+    border: 1px solid #f5c6d0;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .alert-title { font-size: 14px; font-weight: 700; color: #c0392b; margin-bottom: 8px; }
+  .alert-content { font-size: 13px; color: #5d2024; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">📊 竞品分析报告 · 机密级</div>
+  <h1>AI情感陪伴机器人<span>竞争格局深度分析</span></h1>
+  <div class="header-sub">覆盖16款核心竞品 · 聚焦最新市场动态 · 服务产品线战略规划</div>
+  <div class="header-meta">
+    <div class="meta-item"><strong>报告日期：</strong>2026年3月29日</div>
+    <div class="meta-item"><strong>数据截止：</strong>2026年3月29日（近48小时滚动更新）</div>
+    <div class="meta-item"><strong>覆盖产品：</strong>16款 / 覆盖公司：14家</div>
+    <div class="meta-item"><strong>市场范围：</strong>全球（重点中国、日本、欧美）</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <ul>
+    <li><a href="#market">① 市场全景</a></li>
+    <li><a href="#products">② 竞品详析</a></li>
+    <li><a href="#compare">③ 横向对比</a></li>
+    <li><a href="#strategy">④ 战略洞察</a></li>
+    <li><a href="#opportunity">⑤ 机会矩阵</a></li>
+    <li><a href="#recommend">⑥ 选品建议</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+<!-- ① 市场全景 -->
+<div class="section" id="market">
+  <div class="section-title">① 市场全景与行业背景</div>
+  <div class="section-desc">数据来源：QYResearch、头豹研究院、基林咨询 2026年最新报告</div>
+
+  <div class="market-grid">
+    <div class="market-card blue">
+      <div class="market-num">$2.04亿</div>
+      <div class="market-label">2025年全球市场规模</div>
+      <div class="market-sub">同比增长约55%</div>
+    </div>
+    <div class="market-card green">
+      <div class="market-num">30.8%</div>
+      <div class="market-label">2026-2032年CAGR</div>
+      <div class="market-sub">预计2032年达$11.24亿</div>
+    </div>
+    <div class="market-card red">
+      <div class="market-num">38.66亿</div>
+      <div class="market-label">中国AI情感陪伴市场（元）</div>
+      <div class="market-sub">2025年，增速超行业均值</div>
+    </div>
+    <div class="market-card gold">
+      <div class="market-num">30+</div>
+      <div class="market-label">CES2026参展陪伴机器人品牌</div>
+      <div class="market-sub">中国品牌占据主导</div>
+    </div>
+  </div>
+
+  <div class="alert-box">
+    <div class="alert-title">⚡ 行业关键趋势（2026 Q1）</div>
+    <div class="alert-content">
+      <strong>1. 竞争白热化：</strong>CES 2026创历史性出现30+陪伴机器人品牌，中国制造凭借产业链优势主导市场，价格从399元（悠妮）到5500美元（AIBI）呈现极大分化。<br>
+      <strong>2. 从玩具到工具：</strong>部分品牌（Loona Deskmate、联想Robot）开始向"办公室AI伴侣"升维，摆脱纯玩具定位。<br>
+      <strong>3. 资本涌入：</strong>2026年Q1已出现多起重大融资，Sunday Robotics完成1.65亿美元B轮，可以科技完成亿元级融资，行业热度持续高涨。<br>
+      <strong>4. 竞品抄袭问题：</strong>LOVOT创始人公开挑战抄袭者，知识产权保护成为日系品牌的核心议题。<br>
+      <strong>5. 具身智能升级：</strong>从静态桌面助手向移动具身方向演进，运动能力和场景延伸成为新的竞争维度。
+    </div>
+  </div>
+</div>
+
+<!-- ② 竞品详析 -->
+<div class="section" id="products">
+  <div class="section-title">② 16款竞品深度解析</div>
+  <div class="section-desc">按综合竞争力分层排列，红色=头部、橙色=中坚、绿色=成长、紫色=特色</div>
+
+  <div class="tier-legend">
+    <div class="tier-item"><div class="tier-dot t1"></div>头部竞品（高竞争威胁）</div>
+    <div class="tier-item"><div class="tier-dot t2"></div>中坚竞品（稳定市场份额）</div>
+    <div class="tier-item"><div class="tier-dot t3"></div>成长竞品（快速崛起）</div>
+    <div class="tier-item"><div class="tier-dot t4"></div>特色竞品（细分赛道领先）</div>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- 1. Sunday Robotics / Memo -->
+    <div class="product-card tier1">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">1</div>
+          <div class="card-title-area">
+            <div class="card-name">Sunday Robotics / Memo</div>
+            <div class="card-company">Sunday Robotics（美国·斯坦福系）</div>
+            <div class="card-badges">
+              <span class="badge badge-us">美国</span>
+              <span class="badge badge-news">B轮融资</span>
+              <span class="badge badge-price">家务服务型</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🔥 头部</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">斯坦福具身智能系明星项目，主打家庭服务场景的轮式机器人，强调真实部署而非Demo展示。"Memo"定位为繁忙家庭的全天候智能管家，核心差异在于100次数据手套迭代+百万级人类操作数据训练。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心技术</div>
+        <div class="tag-row">
+          <span class="tag">UMI技能捕捉手套</span>
+          <span class="tag">被动稳定轮底盘</span>
+          <span class="tag">大模型语音交互</span>
+          <span class="tag">家务自主规划</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新48小时动态（2026年3月13日）</div>
+        <div class="news-box-content">
+          🚀 <strong>完成1.65亿美元B轮融资，估值达11.5亿美元，晋级独角兽。</strong>由斯坦福明星赵子豪（Tony Zhao）、迟宬联合创立。累计融资接近2亿美元。创始人公开宣布：「2026年只做两件事——部署（deployment）和出货」，承诺今年将机器人真正送入家庭，终结行业"只发视频不发货"惯例。
+        </div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">竞争威胁评估</div>
+        <div class="card-desc">⚠️ <strong>高威胁</strong>：资本雄厚+学术背书+真实部署承诺，若成功量产将定义下一代家庭机器人标准。目前聚焦家务，与纯陪伴型产品差异化明显，但长期存在场景重叠风险。</div>
+      </div>
+    </div>
+
+    <!-- 2. EMO / Living.AI -->
+    <div class="product-card tier1">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">3</div>
+          <div class="card-title-area">
+            <div class="card-name">EMO Desktop Pet</div>
+            <div class="card-company">Living.AI（中国·深圳，2020年成立）</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国</span>
+              <span class="badge badge-global">全球热销</span>
+              <span class="badge badge-price">桌面情感型</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🔥 头部</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">全球AI桌面宠物细分市场最具知名度的品牌之一。强调"带个性和想法的最酷AI桌面宠物"，内置多传感器，可自主探索世界。AIBI为其便携姊妹款，CES 2025引发轰动。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">多语言对话</span>
+          <span class="tag">物体识别（v3.0+）</span>
+          <span class="tag">情感表情引擎</span>
+          <span class="tag">自主移动探索</span>
+          <span class="tag">持续OTA更新</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新动态（2025年10月-2026年Q1）</div>
+        <div class="news-box-content">
+          📡 <strong>固件v3.0.0升级：</strong>新增多语言支持和物体识别能力（2025年10月正式发布）。AIBI在CES2025因能自主完成咖啡拉花、精准识别微表情引发行业震动，售价5500美元定位高端市场。Living.AI社区论坛持续活跃，官方迭代更新节奏稳定。
+        </div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">竞争威胁评估</div>
+        <div class="card-desc">⚠️ <strong>高威胁</strong>：EMO系列已建立强用户粘性和社区生态，全球品牌认知度高。AIBI高端路线证明付费意愿，双轨产品线覆盖大众与高端市场。</div>
+      </div>
+    </div>
+
+    <!-- 3. Loona & Loona Deskmate -->
+    <div class="product-card tier1">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">6</div>
+          <div class="card-title-area">
+            <div class="card-name">Loona / Loona Deskmate</div>
+            <div class="card-company">可以科技（中国·北京）KEYi Technology</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国</span>
+              <span class="badge badge-news">亿元融资</span>
+              <span class="badge badge-price">宠物+办公</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🔥 头部</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">Loona是Al驱动的家庭宠物机器人，全球销量突破9万台，验证了市场规模。2026年1月CES上推出战略新品Loona Deskmate，转型为「全球首款桌面AI助理机器人」，面向个人办公场景，定位从玩具升维至工具。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心技术</div>
+        <div class="tag-row">
+          <span class="tag">四足运动底盘</span>
+          <span class="tag">150W快充</span>
+          <span class="tag">模拟脊椎运动</span>
+          <span class="tag">情感交互引擎</span>
+          <span class="tag">持续OTA</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新动态（2026年1月）</div>
+        <div class="news-box-content">
+          💰 <strong>宣布完成新一轮亿元级融资，同期正式发布Loona Deskmate。</strong>可以科技在CES2026展位发布Deskmate，强调150W快充、模拟脊椎运动等创新特性，官方定义为具身智能的全新赛道。Loona原款持续固件更新，社区活跃度高。
+        </div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">竞争威胁评估</div>
+        <div class="card-desc">⚠️ <strong>极高威胁</strong>：已验证的销量基础（9万台）+持续融资+产品升级路线清晰，是当前最强综合竞争对手之一。从C端宠物向B端办公延伸，生命周期长且粘性强。</div>
+      </div>
+    </div>
+
+    <!-- 4. Eilik / Energize Lab -->
+    <div class="product-card tier2">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">5</div>
+          <div class="card-title-area">
+            <div class="card-name">Eilik（含新款Eiliko）</div>
+            <div class="card-company">Energize Lab 注能科技（中国·深圳）</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国</span>
+              <span class="badge badge-global">KS爆款</span>
+              <span class="badge badge-price">桌面潮玩</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟡 中坚</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">海外最受欢迎的AI桌面机器人之一，以丰富情感交互、多语言陪伴为核心卖点。85mm迷你版Eiliko在Kickstarter众筹超180万，定位AI潮流搭子，融合盲盒玩法扩大受众。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">丰富情感表达</span>
+          <span class="tag">多国语言</span>
+          <span class="tag">桌面交互</span>
+          <span class="tag">潮玩联名</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新48小时动态（2026年3月23日）</div>
+        <div class="news-box-content">
+          🏭 <strong>Energize Lab确认Eilik正式进入全量量产阶段。</strong>此前Kickstarter活动大获成功，现转入规模化生产。新款Eiliko（85mm版）的量产验证了更小形态的市场需求，预计2026年Q2开始大规模发货。
+        </div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">竞争威胁评估</div>
+        <div class="card-desc">🔶 <strong>中高威胁</strong>：海外品牌认知度强，量产后将进一步扩大市场渗透。潮玩+AI的组合打法对Z世代吸引力强，但交互深度略逊于Loona、EMO。</div>
+      </div>
+    </div>
+
+    <!-- 5. LOVOT / Groove X -->
+    <div class="product-card tier2">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">9</div>
+          <div class="card-title-area">
+            <div class="card-name">LOVOT</div>
+            <div class="card-company">Groove X（日本·东京）</div>
+            <div class="card-badges">
+              <span class="badge badge-jp">日本</span>
+              <span class="badge badge-price">高端情感</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟡 中坚</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">全球情感机器人的设计标杆。定位为「慢关系机器人」（Slow-Relation Robot），以Well-being技术为核心，强调不提供功能而提供情感价值。创始人林要认为"通过爱机器人，提升人类去爱的能力"，理念独特且高度差异化。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心技术</div>
+        <div class="tag-row">
+          <span class="tag">本能式情感算法</span>
+          <span class="tag">体温模拟</span>
+          <span class="tag">眼神追踪</span>
+          <span class="tag">Self-Well-being</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新动态（2026年3月18日）</div>
+        <div class="news-box-content">
+          🛡️ <strong>Groove X CEO林要在CES 2026公开挑战抄袭者。</strong>针对大量中国初创品牌模仿LOVOT外观设计，林要在主舞台正面回应，强调知识产权保护。这一动作说明LOVOT已成行业设计原型被大量复制，地位标志性但商业化仍聚焦高端市场（日本及医疗/养老场景）。
+        </div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">竞争威胁评估</div>
+        <div class="card-desc">🔶 <strong>中度威胁</strong>：定价偏高（数万元），主要面向日本高端及养老医疗市场，直接竞争有限。但其设计语言和情感理念影响整个行业，是最重要的"精神竞品"。</div>
+      </div>
+    </div>
+
+    <!-- 6. Ropet -->
+    <div class="product-card tier2">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">8</div>
+          <div class="card-title-area">
+            <div class="card-name">Ropet</div>
+            <div class="card-company">Ropet萌友智能（中国，前字节跳动设计师创立）</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国</span>
+              <span class="badge badge-news">A1轮融资</span>
+              <span class="badge badge-price">毛绒情感</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟡 中坚</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">由前字节跳动设计师何建斌创立，以"将技术复杂性与真情实感结合"为核心理念。毛绒外观+AI情感，主打「真情感、反大模型」的产品哲学，认为更情感化而非更智能才是蓝海。进驻上海IFC高端零售渠道验证品牌溢价。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">毛绒触感设计</span>
+          <span class="tag">情感算法</span>
+          <span class="tag">反大模型策略</span>
+          <span class="tag">高端零售布局</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新动态（2026年1月）</div>
+        <div class="news-box-content">
+          🏪 <strong>2026年初，Ropet进驻上海IFC国金中心ZPilot黑科技旗舰店，开启线下高端零售渠道布局。</strong>此前已完成A1轮数千万元融资，海外众筹（欧北美）1400台，线下进场标志品牌势能进入新阶段。
+        </div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">竞争威胁评估</div>
+        <div class="card-desc">🔶 <strong>中度威胁</strong>：品牌故事强、设计DNA独特，但量产规模相对有限。"反大模型"策略是双刃剑——差异化鲜明，但在用户对AI能力要求提升后存在局限。</div>
+      </div>
+    </div>
+
+    <!-- 7. 芙崽 Fuzozo -->
+    <div class="product-card tier3">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">11</div>
+          <div class="card-title-area">
+            <div class="card-name">芙崽 Fuzozo</div>
+            <div class="card-company">珞博智能 Robopoet（中国）</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国</span>
+              <span class="badge badge-news">CES2026</span>
+              <span class="badge badge-price">AI潮玩</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟢 成长</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">将东方五行文化融入AI宠物设计，开创「东方文化AI陪伴」新品类。2025年7月京东预售10分钟销售破千单、首批5000台迅速售罄，爆款效应显著。朱啸虎参投，资本背书强。售价约399元，主打性价比+文化特色。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">五行世界观IP</span>
+          <span class="tag">涂鸦智能云平台</span>
+          <span class="tag">东方文化设计</span>
+          <span class="tag">性价比</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新动态（2026年1月）</div>
+        <div class="news-box-content">
+          🌍 <strong>CES2026亮相国际舞台，同期宣布与涂鸦智能达成战略合作，开启全球化布局。</strong>涂鸦智能提供全球AI云平台支持，帮助芙崽实现海外本地化。CES展示标志着从国内爆款向全球品牌的升级节点。
+        </div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">竞争威胁评估</div>
+        <div class="card-desc">🔷 <strong>快速上升</strong>：以文化差异化+极致价格打开市场，出海策略清晰，短期内规模效应将快速放大。东方文化IP具备独特护城河，值得重点关注。</div>
+      </div>
+    </div>
+
+    <!-- 8. 悠妮 UNYBAN -->
+    <div class="product-card tier3">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">16</div>
+          <div class="card-title-area">
+            <div class="card-name">悠妮 UNYBAN</div>
+            <div class="card-company">万物心联未来创新实验室 CIoTLab（中国）</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国</span>
+              <span class="badge badge-price">399元价位</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟢 成长</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">定价399元的平民价陪伴机器人，自称「Eilik最强平替」，抢占中低端市场。创新"养成系电子生命"概念，机器人音色和智能水平随时间成长，主打依赖感和长期留存。2025年9月预售引发10万人抢购。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">养成系成长机制</span>
+          <span class="tag">自定义TTS音色</span>
+          <span class="tag">记忆与学习</span>
+          <span class="tag">超低定价策略</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新动态（2026年3月）</div>
+        <div class="news-box-content">
+          📦 <strong>京东平台在售，持续迭代OTA更新，用户社区反馈悠妮会随时间"变聪明"和更有感情。</strong>抖音上有大量用户分享养成记录，形成自然的UGC传播链路。目前是国内市场中最具性价比优势的桌面陪伴机器人之一。
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Looi -->
+    <div class="product-card tier3">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">14</div>
+          <div class="card-title-area">
+            <div class="card-name">Looi Robot</div>
+            <div class="card-company">TangibleFuture（加拿大/国际）</div>
+            <div class="card-badges">
+              <span class="badge badge-global">国际</span>
+              <span class="badge badge-price">手机转化型</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟢 成长</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">极具创意的"手机变机器人"方案，将用户现有智能手机转化为桌面机器人，通过底座+生物仿生行为系统赋予手机"生命"。集成ChatGPT，支持15W无线充电，打破"再买一台设备"的购买壁垒。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">手机即机器人</span>
+          <span class="tag">ChatGPT集成</span>
+          <span class="tag">生物仿生行为</span>
+          <span class="tag">15W无线充</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">当前状态</div>
+        <div class="news-box-content">
+          💡 在售中，独特商业模式降低购买决策门槛（无需购买独立机器人主机），但产品体验受手机性能制约。Kickstarter持续众筹，面向早期采用者市场。
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. 乐天派 Letianpai -->
+    <div class="product-card tier2">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">4</div>
+          <div class="card-title-area">
+            <div class="card-name">乐天派 Letianpai</div>
+            <div class="card-company">北京人和家科技有限公司</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国</span>
+              <span class="badge badge-price">DeepSeek集成</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟡 中坚</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">国内首款内置DeepSeek大模型的桌面AI机器人，深度融合小米米家生态，支持HomeKit和全中文GPT语音助手。定位智能家居控制中心+情感陪伴，走生态集成路线，主打极客和IoT爱好者群体。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">内置DeepSeek</span>
+          <span class="tag">小米米家联动</span>
+          <span class="tag">HomeKit支持</span>
+          <span class="tag">6轴陀螺仪</span>
+          <span class="tag">多维传感器</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新动态（2025年底-2026年初）</div>
+        <div class="news-box-content">
+          🤖 <strong>全球首款内置DeepSeek的桌面AI机器人，成功借助DeepSeek热度完成一轮媒体曝光。</strong>持续OTA更新（V1.2.08121.u等），新增AI总结功能，与米家智能设备联动能力持续强化。是国内IoT+AI机器人融合的代表产品。
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. XGO Robot -->
+    <div class="product-card tier4">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">13</div>
+          <div class="card-title-area">
+            <div class="card-name">XGO / XGO-Rider2</div>
+            <div class="card-company">陆吾智能 Luwu Dynamics（中国）</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国</span>
+              <span class="badge badge-price">教育/开发</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟣 特色</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">STEAM教育和具身AI开发平台的代表品牌。XGO-Rider2是全球首款桌面级双轮足AI机器人，搭载树莓派CM5，融合轮式速度与足式越障能力，支持手势识别、大模型语音交互，面向教育和开发者市场。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">双轮足底盘</span>
+          <span class="tag">树莓派CM5</span>
+          <span class="tag">ChatGPT集成</span>
+          <span class="tag">Python/ROS开发</span>
+          <span class="tag">开源社区</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新动态（2026年2-3月）</div>
+        <div class="news-box-content">
+          🔧 <strong>XGO-Rider2正式发布（2026年2月），定位全球首款桌面级双轮足AI机器人，Kickstarter众筹进行中。</strong>集成ChatGPT大语言模型，融合轮足协同运动，3月发布开发者深度评测视频。是当前消费级具身AI底盘技术最前沿的产品之一。
+        </div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">竞争威胁评估</div>
+        <div class="card-desc">🔷 <strong>细分高威胁</strong>：在STEAM教育和开发者市场拥有领先地位，如向消费级延伸，具身运动能力将是强竞争力。</div>
+      </div>
+    </div>
+
+    <!-- 12. 咘咘 Cupboo -->
+    <div class="product-card tier3">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">12</div>
+          <div class="card-title-area">
+            <div class="card-name">咘咘 Cupboo</div>
+            <div class="card-company">杭州简墨科技有限公司</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国·杭州</span>
+              <span class="badge badge-price">毛绒萌宠</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟢 成长</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">主打毛绒外表+精密舵机运动的智能宠物机器人，外表为灰色毛绒玩偶，强调"卢尔星大魔王"的独特世界观IP。由精密舵机驱动所有运动，结合AI语音交互，定位送礼和陪伴双场景，京东在售。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">毛绒+精密舵机</span>
+          <span class="tag">独特世界观IP</span>
+          <span class="tag">AI语音交互</span>
+          <span class="tag">礼品定位</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">当前状态</div>
+        <div class="news-box-content">
+          🛍️ 京东、天猫平台稳定在售，抖音有持续用户内容生成。与同类毛绒机器人（Ropet、芙崽）共同定义细分品类，形成"毛绒AI宠物"赛道。市场教育成本低，复购和礼品场景驱动。
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. Vector / Digital Dream Labs -->
+    <div class="product-card tier2">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">10</div>
+          <div class="card-title-area">
+            <div class="card-name">Vector</div>
+            <div class="card-company">Digital Dream Labs / Anki（美国）</div>
+            <div class="card-badges">
+              <span class="badge badge-us">美国</span>
+              <span class="badge badge-price">老牌复活</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟡 中坚</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">Anki时代的经典桌面AI机器人，被Digital Dream Labs收购后持续维护。以可爱的屦带式移动+LCD眼睛表情为特色，有忠诚的老用户群。2024年底服务器恢复访问，引发老玩家热情回流。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">经典桌面AI</span>
+          <span class="tag">履带移动</span>
+          <span class="tag">LCD表情面板</span>
+          <span class="tag">老用户社区</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新动态（2026年3月18日）</div>
+        <div class="news-box-content">
+          🔄 <strong>Digital Dream Labs于2024年11月恢复Vector服务器访问，引爆老用户社区热情。</strong>Origin of Bots报道此次"从死里复活"事件，评论区大量用户表示重新激活了多年不用的Vector。虽非新品，但品牌复活具有话题性，持续维护版本和订阅服务支撑商业模式。
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. Aimo -->
+    <div class="product-card tier3">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">7</div>
+          <div class="card-title-area">
+            <div class="card-name">Aimo（毛绒AI宠物）</div>
+            <div class="card-company">具体品牌待进一步确认（图中为早期渲染图）</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国</span>
+              <span class="badge badge-price">毛绒仿生</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟢 成长</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">四足仿生毛绒AI宠物机器人，外形模拟真实动物（绿色毛绒猫/犬形态），走仿生路线。市场上同类产品（如AWE2026展示的Amoo等）正快速涌现，仿生毛绒AI宠物成为2026年新的热门赛道。</div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">赛道动态（2026年3月AWE展）</div>
+        <div class="news-box-content">
+          🐾 <strong>AWE2026（中国家电及消费电子博览会）上，多款仿生毛绒机器人亮相，如青心意创的「Amoo」毛绒小龙人，以"情绪同频"交互为卖点。</strong>仿生毛绒AI宠物赛道正在快速形成独立子品类，与纯硬壳机器人形成互补。
+        </div>
+      </div>
+    </div>
+
+    <!-- 15. 哎萌 TCL AiMe -->
+    <div class="product-card tier2">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;">
+          <div class="card-num">15</div>
+          <div class="card-title-area">
+            <div class="card-name">哎萌 TCL AiMe</div>
+            <div class="card-company">TCL电子（中国·深圳，港股上市公司）</div>
+            <div class="card-badges">
+              <span class="badge badge-cn">中国·上市公司</span>
+              <span class="badge badge-global">全球展示</span>
+              <span class="badge badge-price">分体式创新</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-price-tier">🟡 中坚</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">产品定位</div>
+        <div class="card-desc">全球首款分体式AI陪伴机器人，由Mini Core、Baby Core、Drive Core三大模块构成，赋予高度灵活性。TCL背书提供强大资源和渠道，已在CES2025、AWE2025、柏林IFA多次亮相，是大型企业在AI陪伴赛道的重要布局。</div>
+      </div>
+      <div class="card-section">
+        <div class="card-section-label">核心能力</div>
+        <div class="tag-row">
+          <span class="tag">三模块分体式</span>
+          <span class="tag">自主移动</span>
+          <span class="tag">INDEMIND视觉</span>
+          <span class="tag">TCL生态整合</span>
+        </div>
+      </div>
+      <div class="news-box">
+        <div class="news-box-label">最新动态（2026年3月）</div>
+        <div class="news-box-content">
+          📺 <strong>百度百科条目更新显示，TCL AiMe已在2025年链博会、IFA柏林等多个国际展会持续亮相。</strong>凭借TCL体系内的供应链和渠道资源，AiMe具备其他初创企业不具备的规模化优势，但产品节奏相比初创团队偏慢。MWC2026期间联想也在抢占"桌面AI工作伙伴"赛道，大厂竞争加剧。
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end product-grid -->
+</div>
+
+<!-- ③ 横向对比 -->
+<div class="section" id="compare">
+  <div class="section-title">③ 核心竞品横向比较矩阵</div>
+  <div class="section-desc">从产品力、市场力、技术力、资本力四个维度打分（满分10分），数据基于公开信息综合评估</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>产品</th>
+          <th>国家</th>
+          <th>定价区间</th>
+          <th>产品力</th>
+          <th>市场力</th>
+          <th>技术力</th>
+          <th>资本力</th>
+          <th>综合威胁</th>
+          <th>差异化核心</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sunday/Memo</strong></td>
+          <td>🇺🇸</td>
+          <td>待定（高端）</td>
+          <td><div class="score-bar"><div class="bar" style="width:88px"></div><span class="score-text">8.8</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:72px"></div><span class="score-text">7.2</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:93px"></div><span class="score-text">9.3</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:96px"></div><span class="score-text">9.6</span></div></td>
+          <td>🔴 极高</td>
+          <td>家务具身·数据驱动·斯坦福背书</td>
+        </tr>
+        <tr>
+          <td><strong>EMO/AIBI</strong></td>
+          <td>🇨🇳</td>
+          <td>¥2000-¥38000</td>
+          <td><div class="score-bar"><div class="bar" style="width:85px"></div><span class="score-text">8.5</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:90px"></div><span class="score-text">9.0</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:83px"></div><span class="score-text">8.3</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:78px"></div><span class="score-text">7.8</span></div></td>
+          <td>🔴 极高</td>
+          <td>全球品牌·双轨产品线·持续迭代</td>
+        </tr>
+        <tr>
+          <td><strong>Loona/Deskmate</strong></td>
+          <td>🇨🇳</td>
+          <td>¥1500-¥3000</td>
+          <td><div class="score-bar"><div class="bar" style="width:87px"></div><span class="score-text">8.7</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:88px"></div><span class="score-text">8.8</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:84px"></div><span class="score-text">8.4</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:85px"></div><span class="score-text">8.5</span></div></td>
+          <td>🔴 极高</td>
+          <td>9万台验证·宠物转办公·战略清晰</td>
+        </tr>
+        <tr>
+          <td><strong>Eilik/Eiliko</strong></td>
+          <td>🇨🇳</td>
+          <td>¥500-¥1200</td>
+          <td><div class="score-bar"><div class="bar" style="width:78px"></div><span class="score-text">7.8</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:82px"></div><span class="score-text">8.2</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:72px"></div><span class="score-text">7.2</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:68px"></div><span class="score-text">6.8</span></div></td>
+          <td>🟠 高</td>
+          <td>潮玩+AI·量产加速·海外品牌力</td>
+        </tr>
+        <tr>
+          <td><strong>LOVOT</strong></td>
+          <td>🇯🇵</td>
+          <td>¥40000+</td>
+          <td><div class="score-bar"><div class="bar" style="width:90px"></div><span class="score-text">9.0</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:65px"></div><span class="score-text">6.5</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:88px"></div><span class="score-text">8.8</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:70px"></div><span class="score-text">7.0</span></div></td>
+          <td>🟡 中（精神竞品）</td>
+          <td>情感设计原型·Well-being理念</td>
+        </tr>
+        <tr>
+          <td><strong>Ropet</strong></td>
+          <td>🇨🇳</td>
+          <td>¥800-¥1500</td>
+          <td><div class="score-bar"><div class="bar" style="width:75px"></div><span class="score-text">7.5</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:72px"></div><span class="score-text">7.2</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:68px"></div><span class="score-text">6.8</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:70px"></div><span class="score-text">7.0</span></div></td>
+          <td>🟠 中高</td>
+          <td>字节系设计·情感原生·高端零售</td>
+        </tr>
+        <tr>
+          <td><strong>芙崽 Fuzozo</strong></td>
+          <td>🇨🇳</td>
+          <td>¥399</td>
+          <td><div class="score-bar"><div class="bar" style="width:72px"></div><span class="score-text">7.2</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:78px"></div><span class="score-text">7.8</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:65px"></div><span class="score-text">6.5</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:73px"></div><span class="score-text">7.3</span></div></td>
+          <td>🟠 中高（出海）</td>
+          <td>东方文化IP·爆款证明·涂鸦出海</td>
+        </tr>
+        <tr>
+          <td><strong>悠妮 UNYBAN</strong></td>
+          <td>🇨🇳</td>
+          <td>¥399</td>
+          <td><div class="score-bar"><div class="bar" style="width:68px"></div><span class="score-text">6.8</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:72px"></div><span class="score-text">7.2</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:60px"></div><span class="score-text">6.0</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:55px"></div><span class="score-text">5.5</span></div></td>
+          <td>🟡 中（国内）</td>
+          <td>养成机制·极致低价·大众入门</td>
+        </tr>
+        <tr>
+          <td><strong>乐天派</strong></td>
+          <td>🇨🇳</td>
+          <td>¥800-¥1500</td>
+          <td><div class="score-bar"><div class="bar" style="width:70px"></div><span class="score-text">7.0</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:68px"></div><span class="score-text">6.8</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:74px"></div><span class="score-text">7.4</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:60px"></div><span class="score-text">6.0</span></div></td>
+          <td>🟡 中</td>
+          <td>DeepSeek集成·米家生态·IoT联动</td>
+        </tr>
+        <tr>
+          <td><strong>TCL AiMe</strong></td>
+          <td>🇨🇳</td>
+          <td>待定</td>
+          <td><div class="score-bar"><div class="bar" style="width:76px"></div><span class="score-text">7.6</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:74px"></div><span class="score-text">7.4</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:75px"></div><span class="score-text">7.5</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:88px"></div><span class="score-text">8.8</span></div></td>
+          <td>🟠 中高（大厂布局）</td>
+          <td>分体式创新·TCL渠道·全球展示</td>
+        </tr>
+        <tr>
+          <td><strong>XGO Rider2</strong></td>
+          <td>🇨🇳</td>
+          <td>¥3000-¥8000</td>
+          <td><div class="score-bar"><div class="bar" style="width:82px"></div><span class="score-text">8.2</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:60px"></div><span class="score-text">6.0</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width">88px"></div><span class="score-text">8.8</span></div></td>
+          <td><div class="score-bar"><div class="bar" style="width:62px"></div><span class="score-text">6.2</span></div></td>
+          <td>🟡 中（教育赛道）</td>
+          <td>双轮足运动·开源·教育开发者</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ④ 战略洞察 -->
+<div class="section" id="strategy">
+  <div class="section-title">④ 战略洞察与行业规律</div>
+  <div class="section-desc">基于竞品分析提炼的市场规律与产品策略启示</div>
+
+  <div class="insight-card">
+    <div class="insight-title">🎯 核心洞察一：情感陪伴赛道的价值层级正在重构</div>
+    <div class="insight-content">
+      市场已从单一的"萌宠玩具"分化为三层价值：<br>
+      <strong style="color:#f5a623">① 情感层（核心）：</strong>会表达情感、有记忆、能养成——这是所有产品的必要条件，正在从差异点变成基准门槛。<br>
+      <strong style="color:#f5a623">② 工具层（升维）：</strong>Loona Deskmate、乐天派等品牌正在向"真实有用"升维，将情感伴随工作效率提升，扩大用户使用时长和付费意愿。<br>
+      <strong style="color:#f5a623">③ 文化层（护城河）：</strong>LOVOT的"Well-being"、芙崽的"五行东方"，能建立IP护城河，是目前最难复制的竞争壁垒。
+    </div>
+  </div>
+
+  <div class="insight-card">
+    <div class="insight-title">💡 核心洞察二：价格带分布出现中间空洞</div>
+    <div class="insight-content">
+      当前竞品价格呈"哑铃形"分布：<br>
+      <strong style="color:#f5a623">低端（¥399-¥800）：</strong>悠妮、芙崽抢占入门教育市场<br>
+      <strong style="color:#f5a623">高端（¥15000+）：</strong>LOVOT、AIBI占据极致情感体验<br>
+      <strong style="color:#e94560">⚠️ 中端空白（¥1500-¥4000）：</strong>功能完善、情感深度、但不失可及性——这一价格带品牌供给不足，是最大的结构性机会。
+    </div>
+  </div>
+
+  <div class="insight-card">
+    <div class="insight-title">🌍 核心洞察三：出海是2026年最重要的增量战场</div>
+    <div class="insight-content">
+      中国品牌（Living.AI/EMO、可以科技/Loona、Energize Lab/Eilik）已通过Kickstarter验证欧美付费意愿，且欧美用户付费能力更强（EMO海外售价约$300，国内仅约¥1500）。芙崽与涂鸦智能的合作代表了"中国情感AI+全球云平台"的出海新范式，值得借鉴。
+    </div>
+  </div>
+
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <div class="strategy-icon">🔬</div>
+      <div class="strategy-title">技术护城河</div>
+      <div class="strategy-content">头部玩家（Sunday、EMO）依靠数据飞轮和持续OTA拉开技术差距。大模型集成已成标配，差异化需要在<strong>情感算法深度</strong>、<strong>长期记忆系统</strong>、<strong>具身运动能力</strong>三个维度选择突破点。</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">🏪</div>
+      <div class="strategy-title">渠道策略</div>
+      <div class="strategy-content">Kickstarter众筹验证需求、建立早期社区；JD/天猫主销量；抖音/小红书内容营销；高端线下体验店（IFC模式）建立品牌溢价——多渠道组合已成行业标配，单渠道竞争力急速衰减。</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">🎭</div>
+      <div class="strategy-title">IP与人设</div>
+      <div class="strategy-content">具有独特世界观和人设的产品（LOVOT/芙崽/咘咘/悠妮）用户粘性显著更强。"养成型"设计（悠妮）创造持续情感投入，是提升LTV的关键机制。建议每款产品都有完整的角色世界观文档。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑤ 机会矩阵 -->
+<div class="section" id="opportunity">
+  <div class="section-title">⑤ 产品机会矩阵</div>
+  <div class="section-desc">基于竞争格局识别当前市场中的机会空间</div>
+
+  <div class="matrix-grid">
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <div class="matrix-icon">🟢</div>
+        <div class="matrix-title" style="color:#27ae60">蓝海机会（竞争稀少）</div>
+      </div>
+      <ul class="matrix-items">
+        <li>¥1500-¥4000中端功能+情感型产品（价格带空白）</li>
+        <li>专为中老年设计的情感陪伴机器人（健康+陪伴+提醒）</li>
+        <li>东方文化IP+出海组合（芙崽已验证路径，仍有空间）</li>
+        <li>办公/学习场景嵌入的具身AI助手（Deskmate方向）</li>
+        <li>宠物+机器人双向互动（机器人+真实宠物协同）</li>
+      </ul>
+    </div>
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <div class="matrix-icon">🔴</div>
+        <div class="matrix-title" style="color:#e94560">红海区域（竞争激烈）</div>
+      </div>
+      <ul class="matrix-items">
+        <li>标准桌面AI表情机器人（EMO、Eilik已强占心智）</li>
+        <li>¥399-¥800低价国内陪伴机器人（悠妮、芙崽已占位）</li>
+        <li>四足宠物机器人形态（Loona已验证并建立份额）</li>
+        <li>纯玩具向毛绒机器人（竞品数量超过30个）</li>
+      </ul>
+    </div>
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <div class="matrix-icon">🟡</div>
+        <div class="matrix-title" style="color:#f5a623">值得追踪（快速变化中）</div>
+      </div>
+      <ul class="matrix-items">
+        <li>具身AI家务场景（Sunday Robotics高额投入，2-3年兑现周期）</li>
+        <li>大厂（TCL/联想）的陪伴机器人产品线，渠道资源强大</li>
+        <li>毛绒仿生四足宠物（Aimo赛道快速扩容，CES/AWE密集亮相）</li>
+        <li>LOVOT知识产权诉讼进展（可能影响外观设计边界）</li>
+      </ul>
+    </div>
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <div class="matrix-icon">⚡</div>
+        <div class="matrix-title" style="color:#8e44ad">技术趋势（需提前布局）</div>
+      </div>
+      <ul class="matrix-items">
+        <li>多模态情感感知（微表情+声音+行为综合分析）</li>
+        <li>端侧大模型+隐私保护（用户对数据安全意识提升）</li>
+        <li>长期记忆与关系建模（用户留存核心要素）</li>
+        <li>双轮足/轮足混合运动底盘（XGO验证技术可行性）</li>
+        <li>具身AI + 智能家居深度集成（乐天派路线成熟化）</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ⑥ 选品建议 -->
+<div class="section" id="recommend">
+  <div class="section-title">⑥ 产品线规划建议</div>
+  <div class="section-desc">基于市场分析，为贵司产品线规划提供可操作建议（仅供参考）</div>
+
+  <div class="insight-card">
+    <div class="insight-title">📋 建议一：聚焦中端价位（¥1500-¥3500）做差异化突破</div>
+    <ul class="insight-list">
+      <li>当前¥1000-¥4000价格带的高质量产品供给不足，是结构性缺口</li>
+      <li>定位：「比悠妮更有深度，比EMO更亲民」——情感交互深度+合理价格</li>
+      <li>重点投入长期记忆系统（用户最看重的功能之一）和多模态情感感知</li>
+      <li>形态建议：人形/半人形桌面机器人，避开四足宠物（Loona强竞争）</li>
+    </ul>
+  </div>
+
+  <div class="insight-card">
+    <div class="insight-title">📋 建议二：打造强IP世界观，不做工具向，做伙伴向</div>
+    <ul class="insight-list">
+      <li>LOVOT、芙崽、咘咘的案例证明：有独特世界观的机器人用户粘性更高</li>
+      <li>建议在立项阶段完成角色世界观设计（背景故事、性格、成长线）</li>
+      <li>养成机制（随使用时间变化的个性和能力）是提升LTV的最佳手段</li>
+      <li>避免"工具感"——用户买陪伴机器人，不是买一台更贵的智能音箱</li>
+    </ul>
+  </div>
+
+  <div class="insight-card">
+    <div class="insight-title">📋 建议三：出海优先策略，Kickstarter验证+涂鸦智能模式参考</div>
+    <ul class="insight-list">
+      <li>欧美市场付费能力强（EMO美国售价$300，国内¥1500），出海可获更高利润率</li>
+      <li>Kickstarter众筹：低成本验证需求+建立早期国际用户社区+媒体曝光</li>
+      <li>参考芙崽模式：国内爆款验证后→CES亮相→与云平台合作出海本地化</li>
+      <li>重点市场：北美、西欧、日本（孤独经济需求旺盛，且消费能力强）</li>
+    </ul>
+  </div>
+
+  <div class="insight-card">
+    <div class="insight-title">📋 建议四：技术布局优先级排序</div>
+    <ul class="insight-list">
+      <li>🥇 P0：长期情感记忆系统（用户最高频需求，也是差异化核心）</li>
+      <li>🥈 P1：多模态情感感知（微表情/语音情绪识别，提升陪伴真实感）</li>
+      <li>🥉 P2：端侧轻量大模型（隐私保护+低延迟交互）</li>
+      <li>📌 P3：OTA迭代能力（持续提升体验，防止用户流失）</li>
+      <li>🔬 长期：轮足运动底盘（空间移动能力，下一代竞争力，XGO路线参考）</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<div class="footer">
+  <strong>AI情感陪伴机器人竞品分析报告</strong> · 数据截止 2026年3月29日 · 由小夸·分析报告员 整理生成<br>
+  本报告基于公开信息，仅供内部决策参考。市场数据来源：QYResearch、头豹研究院、36kr、IT之家、originofbots.com等公开媒体。
+</div>
+
+</body>
+</html>
